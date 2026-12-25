@@ -2,6 +2,8 @@
 
 A turn-based Animal Crossing villager battle game, built with Svelte 5 + Vite.
 
+Requires Node.js 20.19+ or 22.12+ (see `.nvmrc`).
+
 ## Development
 
 ```sh
