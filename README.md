@@ -1,70 +1,34 @@
-# Getting Started with Create React App
+# Animal Clobbering
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A turn-based Animal Crossing villager battle game, built with Svelte 5 + Vite.
 
-## Available Scripts
+## Development
 
-In the project directory, you can run:
+```sh
+npm install
+npm run dev
+```
 
-### `npm start`
+Vite serves static files from `public/` at the site root, so the game loads villager data from `/api/villagers.json` locally with no external API or CORS setup.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Build
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```sh
+npm run build
+npm run preview
+```
 
-### `npm test`
+The production bundle is written to `dist/`, including the villager JSON and self-hosted icons/portraits.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Villager data
 
-### `npm run build`
+The dataset in `public/api/` is a clone of the archived [ACNHAPI](https://github.com/alexislours/ACNHAPI) `villagers.json` (CC BY 4.0 data; villager images are Nintendo property). `icon_uri` and `image_uri` are rewritten to local `/api/villagers/...` paths. To refresh it:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```sh
+node scripts/fetch-villagers.mjs
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Deployment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Netlify:** connect the repo; `netlify.toml` sets build command `npm run build` and publish directory `dist`.
+- **Vercel:** import the repo; `vercel.json` uses the Vite preset with output directory `dist`.
